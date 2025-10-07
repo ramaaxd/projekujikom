@@ -1,0 +1,724 @@
+/*beranda*/
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9fafb;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* === Hero Section === */
+.hero {
+  position: relative;
+  height: 70vh;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero .content {
+  position: relative;
+  z-index: 2;
+  padding: 0 15px;
+  animation: fadeUp 1s ease forwards; /* animasi konten */
+}
+
+.hero h1 {
+  font-weight: 800;
+  font-size: 2.8rem;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.5); /* biar lebih jelas di bg */
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.hero .btn-brand {
+  background: #fff;
+  color: #b71c1c;
+  font-weight: 600;
+  border-radius: 30px; /* lebih elegan */
+  padding: 10px 22px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.hero .btn-brand:hover {
+  background: #e4e4e4;
+  color: #b71c1c;
+  transform: scale(1.05); /* efek hover */
+}
+
+/* carousel */
+#carouselGaleri {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+#carouselGaleri .carousel-item img {
+  max-height: 480px;
+  object-fit: cover;
+}
+
+/* kecil */
+@media (max-width: 768px) {
+  .hero {
+    height: 48vh;
+    min-height: 260px;
+  }
+  #carouselGaleri .carousel-item img {
+    max-height: 260px;
+  }
+}
+
+/* background layer untuk hero slideshow */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: opacity 0.9s ease;
+  z-index: 0;
+  opacity: 0;
+}
+.hero-bg.active {
+  opacity: 1;
+}
+
+/* Animasi fade-up */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === Berita Section === */
+#berita .card {
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+#berita .card img {
+  height: 200px;
+  object-fit: cover;
+}
+
+#berita .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+#berita .card-title {
+  font-weight: 700;
+  color: #b71c1c;
+}
+
+.btn-light {
+  background-color: #b71c1c !important;
+  color: #fff !important;
+  border: none !important;
+}
+
+.btn-light:hover {
+  background-color: #9a1313 !important;
+  color: #fff !important;
+} /* khusus untuk tombol hero/lihat selengkapnya, sangat spesifik */
+.btn-hero {
+  background: #b71c1c;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 22px;
+  font-weight: 600;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 6px 18px rgba(183, 28, 28, 0.18);
+}
+.btn-hero:hover,
+.btn-hero:focus {
+  background: #8e0000;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+}
+
+/* === Galeri Section === */
+#galeri .carousel {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+#galeri img {
+  max-height: 500px;
+  object-fit: cover;
+}
+
+/* Section description */
+.section-desc {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  color: #555;
+  font-size: 1rem;
+}
+
+/*profile*/
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 700;
+  color: #b71c1c; /* merah khas */
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Judul section khusus */
+.section-title {
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 700;
+  color: #b71c1c;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #b71c1c;
+  margin: 10px auto 0;
+  border-radius: 3px;
+}
+
+.navbar {
+  padding: 0.8rem 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff !important;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  margin-left: 15px;
+  transition: color 0.3s ease, transform 0.2s ease;
+  color: #fff !important;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #e4e4e4 !important;
+  transform: translateY(-2px);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #b71c1c;
+  margin: 10px auto 0;
+  border-radius: 3px;
+}
+
+h3 {
+  margin: 30px 0 15px;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card h5 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.table {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.table thead {
+  background-color: #b71c1c;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.btn-brand {
+  background: #b71c1c;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 18px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-brand:hover {
+  background: #8e0000;
+  color: #fff;
+}
+
+footer {
+  background-color: #b71c1c;
+  color: #fff;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .navbar-nav .nav-link {
+    margin-left: 0;
+    margin-top: 5px;
+  }
+
+  h2::after {
+    width: 60px;
+  }
+}
+
+/* === Ekstrakurikuler Page === */
+.ekskul-card {
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #fff;
+}
+
+.ekskul-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.ekskul-card .card-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: #f8f9fa;
+}
+
+.ekskul-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 20px;
+  transition: transform 0.4s ease;
+}
+
+.ekskul-card:hover img {
+  transform: scale(1.08);
+}
+
+.ekskul-card .card-body {
+  text-align: center;
+  padding: 18px 15px;
+}
+
+.ekskul-card .card-title {
+  font-weight: 700;
+  color: #b71c1c;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+}
+
+.ekskul-card .card-text {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  min-height: 55px;
+}
+
+.ekskul-card .btn-outline-primary {
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-weight: 600;
+  color: #b71c1c;
+  border-color: #b71c1c;
+  transition: all 0.3s ease;
+}
+
+.ekskul-card .btn-outline-primary:hover {
+  background-color: #b71c1c;
+  color: #fff;
+}
+
+/* Section description */
+.section-desc {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  color: #555;
+  font-size: 1rem;
+}
+
+/* Hero Galeri */
+.hero-small {
+  background: #b71c1c;
+  color: #fff;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.hero-small h1 {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero-small p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Section Title */
+.section-title {
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 700;
+  color: #b71c1c;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #b71c1c;
+  margin: 10px auto 0;
+  border-radius: 3px;
+}
+
+.section-desc {
+  text-align: center;
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+/* Gallery Grid */
+.gallery-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.gallery-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Overlay efek hover */
+.gallery-card .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(183, 28, 28, 0.7); /* merah dengan transparansi */
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-card:hover .overlay {
+  opacity: 1;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+  .gallery-card img {
+    height: 180px;
+  }
+}
+
+@media (max-width: 576px) {
+  .gallery-card img {
+    height: 160px;
+  }
+}
+
+/* kontak */
+/* Hero Section */
+.hero-small {
+  background: #b71c1c;
+  color: #fff;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.hero-small h1 {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero-small p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Contact Info */
+.contact-info {
+  background-color: #fff;
+  border-left: 5px solid #b71c1c;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-info:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.contact-info h5 {
+  color: #b71c1c;
+  border-bottom: 2px solid #b71c1c;
+  display: inline-block;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* Form Kotak Saran */
+form .form-control {
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+form .form-control:focus {
+  border-color: #b71c1c;
+  box-shadow: 0 0 0 0.2rem rgba(183, 28, 28, 0.25);
+}
+
+form .form-label {
+  font-weight: 500;
+}
+
+form textarea {
+  resize: none;
+}
+
+/* Tombol Ikutin btn-brand dari CSS utama */
+.btn-brand {
+  background: #b71c1c;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 18px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-brand:hover {
+  background: #8e0000;
+  color: #fff;
+}
+
+/* Alert */
+.alert {
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-small {
+    padding: 40px 0;
+  }
+
+  .hero-small h1 {
+    font-size: 2rem;
+  }
+
+  .hero-small p {
+    font-size: 1rem;
+  }
+}
+
+/* ===== Visi Misi Section ===== */
+.visi-misi {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.visi-misi .card {
+  flex: 1;
+  min-width: 280px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+}
+
+.visi-misi .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.visi-misi h5 {
+  color: #0d6efd; /* biru Bootstrap */
+  margin-bottom: 15px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.visi-misi p {
+  text-align: justify;
+}
+
+.visi-misi ul {
+  padding-left: 20px;
+}
+
+.visi-misi ul li {
+  margin-bottom: 8px;
+}
+
+.jurusan-section {
+  text-align: center;
+  padding: 60px 20px;
+  background: #ffffff;
+}
+
+.jurusan-section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: #b71c1c;
+}
+
+.jurusan-desc {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  color: #555;
+  font-size: 1rem;
+}
+
+.jurusan-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.jurusan-card {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  padding: 25px;
+  transition: 0.3s;
+  text-align: center;
+}
+
+.jurusan-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.jurusan-card img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.jurusan-card h3 {
+  margin: 10px 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.jurusan-card p {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.4em;
+}
+
+.lihat-selengkapnya {
+  margin-top: 40px;
+}
+
+.btn-selengkapnya {
+  background: #007bff;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-selengkapnya:hover {
+  background: #0056b3;
+}
